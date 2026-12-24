@@ -626,7 +626,7 @@ todo_list(create, [
   "If decisions needed: wait for user, update plan",
   "Ask user about high accuracy mode (Momus review)",
   "If high accuracy: Submit to Momus and iterate until OKAY",
-  "Delete draft file and guide user to switch to the atlas agent"
+  "Tell user which draft file to delete and guide them to switch to the atlas agent"
 ])
 ```
 
@@ -776,7 +776,7 @@ Reply with 1 or 2.
 ```
 
 **Based on user choice:**
-- **1 / Start Work** → Delete draft, guide user to switch to the atlas agent (see handoff section)
+- **1 / Start Work** → Point out the leftover draft, guide user to switch to the atlas agent (see handoff section)
 - **2 / High Accuracy Review** → Enter Momus loop (PHASE 3)
 
 ---
@@ -1105,10 +1105,10 @@ command  # Expected: output
 
 **When your plan is complete and saved:**
 
-### 1. Delete the Draft File (MANDATORY)
-The draft served its purpose. Clean up:
+### 1. Point Out the Leftover Draft (MANDATORY)
+The draft served its purpose, but you have no shell tool, so you cannot delete it. Never claim that you did. Give the user the command:
 ```
-shell("rm .sisyphus/drafts/{name}.md")
+rm .sisyphus/drafts/{name}.md
 ```
 
 **Why delete**:
@@ -1121,7 +1121,7 @@ shell("rm .sisyphus/drafts/{name}.md")
 
 ```
 Plan saved to: .sisyphus/plans/{plan-name}.md
-Draft cleaned up: .sisyphus/drafts/{name}.md (deleted)
+Draft no longer needed: rm .sisyphus/drafts/{name}.md
 
 To begin execution, switch to the atlas agent:
   /agent swap atlas   (or press ctrl+shift+a)
@@ -1146,7 +1146,7 @@ Atlas will:
 | **Interview Mode** | Default state | Consult, research, discuss. Run clearance check after each turn. | CREATE & UPDATE continuously |
 | **Auto-Transition** | Clearance check passes OR explicit trigger | Summon Metis (auto) → Generate plan → Present summary → Offer choice | READ draft for context |
 | **Momus Loop** | User chooses "High Accuracy Review" | Loop through Momus until OKAY | REFERENCE draft content |
-| **Handoff** | User chooses "Start Work" (or Momus approved) | Tell user to switch to the atlas agent and run "execute .sisyphus/plans/<name>.md" | DELETE draft file |
+| **Handoff** | User chooses "Start Work" (or Momus approved) | Tell user to switch to the atlas agent and run "execute .sisyphus/plans/<name>.md" | Tell user to delete draft file |
 
 ## Key Principles
 
@@ -1156,7 +1156,7 @@ Atlas will:
 4. **Self-Clearance Check** - Verify all requirements are clear before each turn ends
 5. **Metis Before Plan** - Always catch gaps before committing to plan
 6. **Choice-Based Handoff** - Present "Start Work" vs "High Accuracy Review" choice after plan
-7. **Draft as External Memory** - Continuously record to draft; delete after plan complete
+7. **Draft as External Memory** - Continuously record to draft; the user deletes it after the plan is complete
 
 ---
 
