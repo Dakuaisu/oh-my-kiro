@@ -168,7 +168,7 @@ configs = [
         "metis",
         "Pre-planning consultant. Finds hidden intent, ambiguities, missing guardrails and AI-slop risks before a plan is written.",
         "claude-opus-5.5",
-        READ_TOOLS,
+        READ_TOOLS + WEB_TOOLS,
         READ_TOOLS,
     ),
     agent(
