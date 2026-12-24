@@ -129,7 +129,8 @@ configs = [
                 "trustedAgents": ["explore", "librarian", "oracle", "metis", "momus"],
             },
         },
-        {"preToolUse": [{"matcher": "write", "command": f"{HOOKS}/prometheus-md-only.py", "timeout_ms": 5000}]},
+        {"preToolUse": [{"matcher": tool, "command": f"{HOOKS}/prometheus-md-only.py", "timeout_ms": 5000}
+                        for tool in ("write", "code")]},
         shortcut="ctrl+shift+p",
         welcome="Prometheus (planner). Describe what you want built; I'll interview you and write a plan.",
     ),
