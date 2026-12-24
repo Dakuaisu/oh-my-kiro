@@ -11,7 +11,7 @@ HOME = os.path.expanduser("~")
 TRUST = "--trust" in sys.argv[1:]
 DENIED_COMMANDS = [
     r"sudo\s.*",
-    r"rm\s+-[a-zA-Z]*r[a-zA-Z]*f?\s+(/|~|\$HOME)(\s.*)?",
+    r"rm\s+-[a-zA-Z]*r[a-zA-Z]*f?\s+(/|~|\$HOME)/?\*?(\s.*)?",
     r"git\s+push\s+.*(--force|-f)(\s.*)?",
     r"git\s+reset\s+--hard.*",
     r"git\s+clean\s+-[a-zA-Z]*f.*",
