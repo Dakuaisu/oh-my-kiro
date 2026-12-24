@@ -30,8 +30,10 @@ cp -R "${SRC}/prompts/." "${KIRO}/prompts/oh-my-kiro/"
 cp "${SRC}/hooks/"*.py "${SRC}/generate-agents.py" "${KIRO}/hooks/oh-my-kiro/"
 chmod +x "${KIRO}/hooks/oh-my-kiro/"*.py
 
+# Captured first: set -e ignores a failure inside <(...), but not in an assignment.
+agent_files="$(python3 "${KIRO}/hooks/oh-my-kiro/generate-agents.py" ${TRUST_ARG})"
 generated=()
-while IFS= read -r line; do generated+=("$line"); done < <(python3 "${KIRO}/hooks/oh-my-kiro/generate-agents.py" ${TRUST_ARG})
+while IFS= read -r line; do generated+=("$line"); done <<< "$agent_files"
 
 failed=0
 for f in "${generated[@]}"; do
